@@ -1,6 +1,16 @@
 [
   {
     "ContainingType": "authUserApi.Controllers.RolesController",
+    "Method": "GetRoles",
+    "RelativePath": "roles",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "authUserApi.Controllers.RolesController",
     "Method": "NewRole",
     "RelativePath": "roles/newRole",
     "HttpMethod": "POST",

@@ -2,6 +2,7 @@
 using authUserApi.Models.DTOs;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using System.Data;
 
 namespace authUserApi.Controllers
@@ -15,6 +16,24 @@ namespace authUserApi.Controllers
         public RolesController(AuthuserContext context)
         {
             _context = context;
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> GetRoles()
+        {
+            try
+            {
+                var roles = await _context.Roles
+                    .OrderBy(r => r.Name)
+                    .Select(r => new { r.Id, r.Name })
+                    .ToListAsync();
+
+                return StatusCode(200, new { message = "Szerepkörök", result = roles });
+            }
+            catch (Exception)
+            {
+                return StatusCode(500, new { message = "Szerver oldali hiba" });
+            }
         }
 
         [HttpPost("newRole")]

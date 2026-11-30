@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "HPtV+8612Ko=",
+  "dgSpecHash": "KjBn5rWcSB8=",
   "success": true,
-  "projectFilePath": "C:\\Users\\zoli\\Desktop\\2026_2027\\OKTAVTan3\\Console\\WebApiProjectWithAuth\\authUserApi\\authUserApi.csproj",
+  "projectFilePath": "C:\\Users\\zoli\\Desktop\\2025_2026\\CSharpOktav\\Tan3\\C#WebApi\\WebApiProjectWithAuth\\authUserApi\\authUserApi.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\zoli\\.nuget\\packages\\bouncycastle.cryptography\\2.6.2\\bouncycastle.cryptography.2.6.2.nupkg.sha512",
     "C:\\Users\\zoli\\.nuget\\packages\\google.protobuf\\3.35.0\\google.protobuf.3.35.0.nupkg.sha512",

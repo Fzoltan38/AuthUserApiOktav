@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\zoli\\Desktop\\2026_2027\\OKTAVTan3\\Console\\WebApiProjectWithAuth\\authUserApi\\authUserApi.csproj": {}
+    "C:\\Users\\zoli\\Desktop\\2025_2026\\CSharpOktav\\Tan3\\C#WebApi\\WebApiProjectWithAuth\\authUserApi\\authUserApi.csproj": {}
   },
   "projects": {
-    "C:\\Users\\zoli\\Desktop\\2026_2027\\OKTAVTan3\\Console\\WebApiProjectWithAuth\\authUserApi\\authUserApi.csproj": {
+    "C:\\Users\\zoli\\Desktop\\2025_2026\\CSharpOktav\\Tan3\\C#WebApi\\WebApiProjectWithAuth\\authUserApi\\authUserApi.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\zoli\\Desktop\\2026_2027\\OKTAVTan3\\Console\\WebApiProjectWithAuth\\authUserApi\\authUserApi.csproj",
+        "projectUniqueName": "C:\\Users\\zoli\\Desktop\\2025_2026\\CSharpOktav\\Tan3\\C#WebApi\\WebApiProjectWithAuth\\authUserApi\\authUserApi.csproj",
         "projectName": "authUserApi",
-        "projectPath": "C:\\Users\\zoli\\Desktop\\2026_2027\\OKTAVTan3\\Console\\WebApiProjectWithAuth\\authUserApi\\authUserApi.csproj",
+        "projectPath": "C:\\Users\\zoli\\Desktop\\2025_2026\\CSharpOktav\\Tan3\\C#WebApi\\WebApiProjectWithAuth\\authUserApi\\authUserApi.csproj",
         "packagesPath": "C:\\Users\\zoli\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\zoli\\Desktop\\2026_2027\\OKTAVTan3\\Console\\WebApiProjectWithAuth\\authUserApi\\obj\\",
+        "outputPath": "C:\\Users\\zoli\\Desktop\\2025_2026\\CSharpOktav\\Tan3\\C#WebApi\\WebApiProjectWithAuth\\authUserApi\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

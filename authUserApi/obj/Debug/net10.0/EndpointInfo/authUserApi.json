@@ -13,6 +13,18 @@
     }
   ],
   "paths": {
+    "/roles": {
+      "get": {
+        "tags": [
+          "Roles"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/roles/newRole": {
       "post": {
         "tags": [

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Auth Frontend</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>Auth Frontend</h1>
+    <nav id="nav">
+      <button data-view="login" class="nav-guest">Belépés</button>
+      <button data-view="register" class="nav-guest">Regisztráció</button>
+      <button data-view="dashboard" class="nav-auth">Kezelőfelület</button>
+      <button id="logoutBtn" class="nav-auth">Kilépés</button>
+    </nav>
+  </header>
+
+  <main>
+    <div id="alert" class="alert hidden" role="alert"></div>
+
+    <!-- BELÉPÉS -->
+    <section id="view-login" class="view card">
+      <h2>Belépés</h2>
+      <form id="loginForm">
+        <label>E-mail
+          <input type="email" name="email" required autocomplete="username">
+        </label>
+        <label>Jelszó
+          <input type="password" name="password" required autocomplete="current-password">
+        </label>
+        <button type="submit">Belépés</button>
+      </form>
+      <p class="hint">Még nincs fiókod? <a href="#" data-view="register">Regisztrálj</a></p>
+    </section>
+
+    <!-- REGISZTRÁCIÓ -->
+    <section id="view-register" class="view card hidden">
+      <h2>Regisztráció</h2>
+      <form id="registerForm">
+        <label>Név
+          <input type="text" name="name" required>
+        </label>
+        <label>E-mail
+          <input type="email" name="email" required autocomplete="username">
+        </label>
+        <label>Jelszó
+          <input type="password" name="password" required minlength="4" autocomplete="new-password">
+        </label>
+        <button type="submit">Regisztrálok</button>
+      </form>
+      <p class="hint">Már van fiókod? <a href="#" data-view="login">Lépj be</a></p>
+    </section>
+
+    <!-- KEZELŐFELÜLET -->
+    <section id="view-dashboard" class="view hidden">
+      <div class="card">
+        <h2>Bejelentkezett felhasználó</h2>
+        <dl id="profile"></dl>
+      </div>
+
+      <div class="card">
+        <h2>Új szerepkör</h2>
+        <form id="roleForm" class="row">
+          <input type="text" name="name" placeholder="Szerepkör neve (pl. admin)" required>
+          <button type="submit">Létrehozás</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Szerepkör hozzárendelése</h2>
+        <form id="assignForm">
+          <label>Felhasználó ID
+            <input type="text" name="userId" id="assignUserId" required
+                   pattern="[0-9a-fA-F\-]{36}" placeholder="GUID">
+          </label>
+          <label>Szerepkör
+            <select id="roleSelect"></select>
+          </label>
+          <label>vagy Szerepkör ID kézzel
+            <input type="text" name="roleId" id="assignRoleId"
+                   pattern="[0-9a-fA-F\-]{36}" placeholder="GUID (ha nem a listából választasz)">
+          </label>
+          <button type="submit">Hozzárendelés</button>
+        </form>
+        <p class="hint">A szerepkörök listája az adatbázisból töltődik (GET /roles).</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <label>API cím:
+      <input type="text" id="apiBase" spellcheck="false">
+    </label>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

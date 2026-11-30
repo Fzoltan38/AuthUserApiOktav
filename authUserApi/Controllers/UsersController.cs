@@ -1,6 +1,7 @@
 ﻿using authUserApi.Models;
 using authUserApi.Models.DTOs;
 using authUserApi.Services;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
