@@ -1,8 +1,12 @@
 
 using authUserApi.Models;
 using authUserApi.Services;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 using Scalar.AspNetCore;
+using System.Security.Claims;
+using System.Text;
 
 namespace authUserApi
 {
@@ -20,13 +24,54 @@ namespace authUserApi
             //PasswordHasher DI listába
             builder.Services.AddScoped<PasswordHasher>();
 
+            builder.Services.AddScoped<GenerateToken>();
+
+            var secret = builder.Configuration.GetSection("Token:secret").Value!;
+
+            var issuer = builder.Configuration.GetSection("Token:issuer").Value;
+
+            var audience = builder.Configuration.GetSection("Token:audience").Value;
+
+            var key = Encoding.ASCII.GetBytes(secret);
+
+            builder.Services.AddAuthentication(options =>
+            {
+                options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+                options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+            }).AddJwtBearer(jwt =>
+            {
+                jwt.TokenValidationParameters = new TokenValidationParameters
+                {
+                    ValidateIssuerSigningKey = true,
+                    IssuerSigningKey = new SymmetricSecurityKey(key),
+                    ValidateIssuer = true,
+                    ValidIssuer = issuer,
+                    ValidAudience = audience,
+                    ValidateAudience = true
+                };
+
+                jwt.Events = new JwtBearerEvents
+                {
+                    OnTokenValidated = async context =>
+                    {
+                        var db = context.HttpContext.RequestServices.GetRequiredService<AuthuserContext>();
+                        var userId = Guid.Parse(context.Principal!.FindFirstValue(ClaimTypes.NameIdentifier)!);
+
+                        if (!await db.Users.AnyAsync(u => u.Id == userId))
+                        {
+                            context.Fail("A felhasználó törölve van");
+                        }
+                    }
+                };
+            });
+
             // Add services to the container.
 
             builder.Services.AddControllers();
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
 
-            //CORS: az AuthFrontend (böngésző) elérhesse az API-t
+            //CORS: az Frontend (böngésző) elérhesse az API-t
             builder.Services.AddCors(options =>
             {
                 options.AddPolicy("Frontend", policy =>
@@ -42,12 +87,16 @@ namespace authUserApi
                 app.MapScalarApiReference();
             }
 
-            app.UseHttpsRedirection();
+            if (!app.Environment.IsDevelopment())
+            {
+                app.UseHttpsRedirection();
+            }
 
             app.UseCors("Frontend");
 
-            app.UseAuthorization();
+            app.UseAuthentication();
 
+            app.UseAuthorization();
 
             app.MapControllers();
 

@@ -1,5 +1,6 @@
 ﻿using authUserApi.Models;
 using authUserApi.Models.DTOs;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -9,6 +10,7 @@ namespace authUserApi.Controllers
 {
     [Route("roles")]
     [ApiController]
+    [Authorize(Roles = "admin")]
     public class RolesController : ControllerBase
     {
         private readonly AuthuserContext _context;

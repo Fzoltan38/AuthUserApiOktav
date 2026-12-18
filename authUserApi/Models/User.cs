@@ -17,5 +17,9 @@ public partial class User
 
     public DateTime? RegTime { get; set; }
 
+    public int? ShoeSize { get; set; }
+
     public virtual ICollection<Role> Roles { get; set; } = new List<Role>();
+
+    public virtual ICollection<Order> Orders { get; set; } = new List<Order>();
 }

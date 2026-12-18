@@ -1,6 +1,52 @@
 @authUserApi_HostAddress = http://localhost:5291
+@token =
 
-GET {{authUserApi_HostAddress}}/weatherforecast/
+###
+GET {{authUserApi_HostAddress}}/products
 Accept: application/json
 
 ###
+POST {{authUserApi_HostAddress}}/users/newUser
+Content-Type: application/json
+
+{
+  "name": "Teszt Elek",
+  "email": "teszt@example.com",
+  "password": "Teszt1234",
+  "passwordAgain": "Teszt1234",
+  "shoeSize": 42
+}
+
+###
+POST {{authUserApi_HostAddress}}/users/login
+Content-Type: application/json
+
+{
+  "email": "admin@sneakerzona.hu",
+  "password": "Admin1234"
+}
+
+###
+POST {{authUserApi_HostAddress}}/orders/newOrder
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "items": [ { "productId": "00000000-0000-0000-0000-000000000000", "size": 42, "quantity": 1 } ]
+}
+
+###
+GET {{authUserApi_HostAddress}}/orders/my
+Authorization: Bearer {{token}}
+
+###
+GET {{authUserApi_HostAddress}}/orders
+Authorization: Bearer {{token}}
+
+###
+GET {{authUserApi_HostAddress}}/users
+Authorization: Bearer {{token}}
+
+###
+GET {{authUserApi_HostAddress}}/roles
+Authorization: Bearer {{token}}
